@@ -45,8 +45,8 @@ function Home() {
       />
       <div className="text-center">
         <Lock className="mx-auto text-primary" size={22} strokeWidth={1.5} />
-        <p className="mt-4 text-sm font-medium">Private workspace</p>
-        <p className="mt-1 text-xs text-muted-foreground">Access restricted</p>
+        <p className="mt-4 text-sm font-medium">Running local deployment</p>
+        <p className="mt-1 text-xs text-muted-foreground">Not accessible from this connection</p>
       </div>
     </main>
   );
