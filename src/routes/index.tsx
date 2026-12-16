@@ -21,8 +21,36 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: Dashboard,
+  component: Home,
 });
+
+function Home() {
+  const [clicks, setClicks] = useState(0);
+  const [unlocked, setUnlocked] = useState(false);
+
+  if (unlocked) return <Dashboard />;
+
+  return (
+    <main className="relative flex min-h-screen items-center justify-center bg-background text-foreground">
+      <button
+        type="button"
+        data-testid="access-dot"
+        aria-label="Access"
+        onClick={() => {
+          const next = clicks + 1;
+          setClicks(next);
+          if (next >= 10) setUnlocked(true);
+        }}
+        className="absolute left-1/2 top-6 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-primary/30 transition-colors hover:bg-primary/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      />
+      <div className="text-center">
+        <Lock className="mx-auto text-primary" size={22} strokeWidth={1.5} />
+        <p className="mt-4 text-sm font-medium">Private workspace</p>
+        <p className="mt-1 text-xs text-muted-foreground">Access restricted</p>
+      </div>
+    </main>
+  );
+}
 
 /* ---------- top-down layout: every level is a row; one column per bottom-most role ---------- */
 const NH = 72;
