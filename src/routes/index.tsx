@@ -41,10 +41,10 @@ function Home() {
           setClicks(next);
           if (next >= 10) setUnlocked(true);
         }}
-        className="absolute left-1/2 top-6 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-primary/30 transition-colors hover:bg-primary/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        className="absolute bottom-6 left-6 h-2.5 w-2.5 rounded-full bg-primary/30 transition-colors hover:bg-primary/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
       />
       <div className="text-center">
-        <Lock className="mx-auto text-primary" size={22} strokeWidth={1.5} />
+        <p className="text-3xl font-semibold text-primary">Error 404</p>
         <p className="mt-4 text-sm font-medium">Running local deployment</p>
         <p className="mt-1 text-xs text-muted-foreground">Not accessible from this connection</p>
       </div>
